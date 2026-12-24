@@ -1,0 +1,30 @@
+-- Active: 1793685599876@@127.0.0.1@3306@mysql
+CREATE DATABASE IF NOT EXISTS desk_dine
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE desk_dine;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  first_name VARCHAR(80) NOT NULL,
+  last_name VARCHAR(80) NOT NULL,
+  phone CHAR(10) NOT NULL UNIQUE,
+  email VARCHAR(254) NOT NULL UNIQUE,
+  password_hash CHAR(128) NOT NULL,
+  password_salt CHAR(32) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS user_orders (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NULL,
+  receipt_email VARCHAR(254) NOT NULL,
+  bill_number CHAR(10) NOT NULL UNIQUE,
+  payment_mode ENUM('UPI', 'Card', 'Cash') NOT NULL,
+  total DECIMAL(10,2) UNSIGNED NOT NULL,
+  items JSON NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_user_orders_user_created (user_id, created_at),
+  CONSTRAINT fk_user_orders_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

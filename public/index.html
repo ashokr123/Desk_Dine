@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#173d32" />
+  <title>Desk Dine | Corporate Cafeteria</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+
+  <main id="authScreen" class="auth-shell">
+    <section class="auth-brand">
+      <img class="brand-logo brand-logo-large" src="/logos/Desk%20Dine%20Office%20Dining%20Logo.png" alt="Desk Dine logo" />
+      <p class="eyebrow">CORPORATE CAFETERIA</p>
+      <h1>Good food.<br><em>Better workdays.</em></h1>
+      <p class="muted-light">Your office food court, just a few clicks away.</p>
+      <div class="auth-art">🥗 🍱 ☕</div>
+    </section>
+    <section class="auth-card">
+      <div class="mobile-brand"><img class="brand-logo small" src="/logos/Desk%20Dine%20Office%20Dining%20Logo.png" alt="Desk Dine logo" /><b>Desk Dine</b></div>
+      <div id="loginPanel">
+        <p class="eyebrow green">WELCOME BACK</p>
+        <h2>Sign in to Desk Dine</h2>
+        <p class="subtext">Order from your favourite office counters.</p>
+        <form id="loginForm">
+          <label>Email or phone number</label>
+          <input id="username" autocomplete="username" placeholder="Enter email or 10-digit phone number" required />
+          <label>Password</label>
+          <div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required /><button type="button" class="eye" data-toggle="password">◉</button></div>
+          <button class="btn primary full" type="submit">Login <span>→</span></button>
+        </form>
+        <div class="auth-links"><button id="createAccount" class="link-btn">Create account</button><button id="forgotPassword" class="link-btn">Forgot password?</button></div>
+        <div class="or"><span>OR</span></div>
+        <button id="guestBtn" class="btn outline full">Continue as a guest</button>
+      </div>
+
+      <div id="forgotPanel" class="hidden">
+        <button class="back-link" id="backLogin">← Back to login</button>
+        <p class="eyebrow green">ACCOUNT RECOVERY</p><h2>Reset your password</h2>
+        <p class="subtext">Generate a demo OTP. It expires in 5 minutes.</p>
+        <label>Email or phone number</label><input id="otpDestination" placeholder="Enter email or phone number" />
+        <button id="generateOtp" class="btn primary full">Generate OTP</button>
+        <div id="otpArea" class="hidden">
+          <div class="demo-note">Demo OTP: <strong id="demoOtpValue">••••••</strong><button type="button" class="eye" data-toggle="demoOtpValue">◉</button></div>
+          <p class="timer" id="otpTimer">Expires in 05:00</p>
+          <label>Enter OTP</label><div class="password-wrap"><input id="otpInput" type="password" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" /><button type="button" class="eye" data-toggle="otpInput">◉</button></div>
+          <button id="verifyOtp" class="btn primary full">Validate OTP</button>
+          <p id="otpStatus" class="small-status"></p>
+        </div>
+      </div>
+
+      <div id="createPanel" class="hidden">
+        <button class="back-link" id="backLogin2">← Back to login</button>
+        <p class="eyebrow green">JOIN DESK DINE</p><h2>Create account</h2>
+        <p class="subtext">Enter your details to create a demo account.</p>
+        <form id="createAccountForm">
+          <label for="newFirstName">First name</label>
+          <input id="newFirstName" autocomplete="given-name" placeholder="First name" required />
+          <label for="newLastName">Second name</label>
+          <input id="newLastName" autocomplete="family-name" placeholder="Second name" required />
+          <label for="newPhone">Phone number</label>
+          <input id="newPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[0-9]{10}" title="Enter exactly 10 digits." placeholder="10-digit phone number" required />
+          <label for="newEmail">Email</label>
+          <input id="newEmail" type="email" autocomplete="email" placeholder="name@example.com" required />
+          <label for="newPass">Password</label>
+          <div class="password-wrap">
+            <input id="newPass" type="password" autocomplete="new-password" minlength="8" maxlength="128" pattern="(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" title="Use 8-128 characters, including a letter, a number, and a special character." placeholder="At least 8 characters" required />
+            <button type="button" class="eye" data-toggle="newPass" aria-label="Show or hide password">◉</button>
+          </div>
+          <label for="confirmPass">Re-enter password</label>
+          <div class="password-wrap">
+            <input id="confirmPass" type="password" autocomplete="new-password" placeholder="Re-enter your password" required />
+            <button type="button" class="eye" data-toggle="confirmPass" aria-label="Show or hide password">◉</button>
+          </div>
+          <button id="saveAccount" class="btn primary full" type="submit">Submit</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <main id="locationScreen" class="location-shell hidden">
+    <header class="simple-header"><div class="brand"><img class="brand-logo small" src="/logos/Desk%20Dine%20Office%20Dining%20Logo.png" alt="Desk Dine logo" /> Desk Dine</div><span class="tag">OFFICE FOOD, MADE EASY</span></header>
+    <section class="location-card">
+      <div class="location-icon">📍</div><p class="eyebrow green">LET'S FIND YOUR FOOD COURT</p>
+      <h1>Where are you dining today?</h1><p class="subtext">Choose your office city and branch to see available counters.</p>
+      <div class="location-fields">
+        <div><label>City name</label><select id="citySelect"><option value="">Select city</option><option>Hyderabad</option><option>Chennai</option><option>Bengaluru</option><option>Kochi</option><option>Noida</option><option>Delhi</option><option>Gurgaon</option></select></div>
+        <div><label>Branch name</label><select id="branchSelect"><option value="">Select branch</option><option>IT SEZ</option><option>Tech park</option><option>DLF IT Park</option><option>SIPCOT IT Park</option><option>Kohinoor IT Park</option><option>Tech towers</option></select></div>
+      </div>
+      <button id="locationSubmit" class="btn primary full">Continue to food court →</button>
+    </section>
+  </main>
+
+  <main id="appScreen" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left"><button id="menuToggle" class="hamburger" aria-label="Open navigation">☰</button><div class="brand"><img class="brand-logo small" src="/logos/Desk%20Dine%20Office%20Dining%20Logo.png" alt="Desk Dine logo" /><span>Desk Dine</span></div></div>
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Search counters or food items..." /></div>
+      <div class="location-chip"><span>📍</span><span id="currentLocation">Hyderabad · IT SEZ</span><button id="changeLocation" title="Change location">⌄</button></div>
+      <button id="signOut" class="sign-out-button" type="button" title="Sign out">↪ <span>Sign out</span></button>
+    </header>
+
+    <aside id="sideNav" class="side-nav hidden">
+      <div class="side-head"><b>Desk Dine</b><button id="closeNav">×</button></div>
+      <button data-nav="history">◷ &nbsp; Order history</button>
+      <button data-nav="cart">🛒 &nbsp; Cart <span id="navCartCount">0</span></button>
+      <button data-nav="help">ⓘ &nbsp; Help & support</button>
+      <button data-nav="payments">▣ &nbsp; Payments</button>
+    </aside>
+    <div id="scrim" class="scrim hidden"></div>
+
+    <section class="hero">
+      <div><p class="eyebrow">YOUR WORKDAY, SERVED FRESH</p><h1>What are you craving<br/>today?</h1><p>Fresh picks from your office food court.</p><button class="btn light" id="browseCounters">Explore counters <span>↓</span></button></div>
+      <div class="hero-food">🥘</div><div class="hero-orb"></div>
+    </section>
+
+    <section class="content-section" id="recommendations">
+      <div class="section-heading"><div><p class="eyebrow green">MADE FOR YOUR DAY</p><h2>Recommendations for you</h2><p class="subtext">Popular picks for your daily order.</p></div><span class="section-note">DAILY FAVOURITES</span></div>
+      <div class="recommendation-row" id="recommendationRow"></div>
+    </section>
+
+    <section class="content-section" id="countersSection">
+      <div class="section-heading"><div><p class="eyebrow green">DISCOVER SOMETHING DELICIOUS</p><h2>Explore food counters</h2></div><span class="section-note">6 COUNTERS</span></div>
+      <div class="counter-grid" id="counterGrid"></div>
+    </section>
+
+    <footer><img class="brand-logo small" src="/logos/Desk%20Dine%20Office%20Dining%20Logo.png" alt="Desk Dine logo" /><span>Made for better office breaks.</span><span id="footerLocation"></span></footer>
+  </main>
+
+  <section id="counterScreen" class="hidden inner-screen counter-screen">
+    <header class="inner-header"><button class="back-link" id="backHome">← Food court</button><div class="brand"><img class="brand-logo small" src="/logos/Desk%20Dine%20Office%20Dining%20Logo.png" alt="Desk Dine logo" /> Desk Dine</div><button class="btn outline compact" id="openCartFromCounter">🛒 Cart <b id="counterCartCount">0</b></button></header>
+    <div class="counter-banner"><div><p class="eyebrow green">FOOD COUNTER</p><h1 id="counterTitle">Counter</h1><p id="counterMeta" class="subtext"></p></div><img class="counter-banner-logo" id="counterLogo" alt="" /></div>
+    <div id="menuItems" class="menu-list"></div>
+    <div id="counterCartBar" class="counter-cart-bar hidden" aria-live="polite">
+      <div class="counter-cart-summary"><strong id="counterCartItems">0 items selected</strong><span id="counterCartTotal">₹0</span></div>
+      <button id="counterCartButton" class="btn primary counter-cart-action" type="button">View cart <span>→</span></button>
+    </div>
+  </section>
+
+  <section id="cartScreen" class="hidden inner-screen">
+    <header class="inner-header"><button class="back-link" id="cartBack">← Continue browsing</button><div class="brand"><img class="brand-logo small" src="/logos/Desk%20Dine%20Office%20Dining%20Logo.png" alt="Desk Dine logo" /> Desk Dine</div></header>
+    <div class="inner-title"><p class="eyebrow green">YOUR ORDER</p><h1>Your cart</h1><p class="subtext">Review your items before checkout.</p></div>
+    <div class="cart-layout"><div id="cartItems" class="cart-items"></div><aside class="bill-card"><h3>Bill summary</h3><div class="bill-line"><span>Items total</span><b id="itemsTotal">₹0</b></div><div class="bill-line"><span>Convenience fee</span><b>₹0</b></div><div class="bill-line total"><span>Grand total</span><b id="grandTotal">₹0</b></div><button id="checkoutBtn" class="btn primary full">Proceed to payment →</button><p class="secure-note">Demo checkout · No real payment is collected</p></aside></div>
+  </section>
+
+  <section id="paymentScreen" class="hidden inner-screen">
+    <header class="inner-header"><button class="back-link" id="paymentBack">← Back to cart</button><div class="brand"><img class="brand-logo small" src="/logos/Desk%20Dine%20Office%20Dining%20Logo.png" alt="Desk Dine logo" /> Desk Dine</div></header>
+    <div class="inner-title"><p class="eyebrow green">CHECKOUT</p><h1>Choose payment mode</h1><p class="subtext">Select a demo payment option to complete your order.</p></div>
+    <div class="payment-card"><div class="payment-total"><span>Amount payable</span><strong id="paymentAmount">₹0</strong></div>
+      <label for="receiptEmail">Receipt email</label><input id="receiptEmail" type="email" autocomplete="email" placeholder="name@example.com" required />
+      <label class="payment-option"><input type="radio" name="paymentMode" value="UPI" checked/><span class="pay-icon">⌁</span><span><b>UPI</b><small>Demo UPI payment</small></span></label>
+      <label class="payment-option"><input type="radio" name="paymentMode" value="Card"/><span class="pay-icon">▣</span><span><b>Card</b><small>Demo debit / credit card</small></span></label>
+      <label class="payment-option"><input type="radio" name="paymentMode" value="Cash"/><span class="pay-icon">₹</span><span><b>Cash</b><small>Pay at the counter</small></span></label>
+      <button id="payNow" class="btn primary full">Confirm demo order</button>
+      <p class="secure-note">UPI and Card are simulated. Do not enter real banking details.</p>
+    </div>
+  </section>
+
+  <section id="receiptScreen" class="hidden inner-screen">
+    <div class="receipt-card"><div class="receipt-success">✓</div><p class="eyebrow green">ORDER CONFIRMED</p><h1>Thank you!</h1><p class="subtext">Your Desk Dine demo order has been placed.</p><div class="receipt-number">BILL NUMBER <b id="billNumber"></b></div><div id="receiptItems"></div><div class="bill-line total"><span>Total amount</span><b id="receiptTotal"></b></div><div class="bill-line"><span>Payment mode</span><b id="receiptMode"></b></div><p id="cashMessage" class="cash-message"></p><p id="emailStatus" class="cash-message" role="status"></p><button id="emailReceipt" class="btn outline full hidden" type="button">Retry email receipt</button><button id="newOrder" class="btn primary full">Back to food court</button><button id="printBill" class="btn outline full">Print bill</button></div>
+  </section>
+
+  <section id="infoScreen" class="hidden inner-screen">
+    <header class="inner-header"><button class="back-link" id="infoBack">← Back</button><div class="brand"><img class="brand-logo small" src="/logos/Desk%20Dine%20Office%20Dining%20Logo.png" alt="Desk Dine logo" /> Desk Dine</div></header>
+    <div class="inner-title"><p class="eyebrow green">DESK DINE</p><h1 id="infoTitle">Order history</h1></div><div id="infoContent" class="info-card"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
