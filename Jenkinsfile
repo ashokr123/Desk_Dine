@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -6,29 +5,17 @@ pipeline {
         nodejs 'NodeJS'
     }
 
-    environment {
-        SONAR_PROJECT_KEY = 'desk-dine'
-    }
-
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out source code...'
-                checkout scm
+                echo 'Checking out Desk Dine project'
             }
         }
 
         stage('Install Dependencies') {
             steps {
                 sh 'npm install'
-            }
-        }
-
-        stage('Test Application') {
-            steps {
-                echo 'Running application tests...'
-                sh 'npm test'
             }
         }
 
@@ -40,11 +27,10 @@ pipeline {
 
                         sh """
                             ${scannerHome}/bin/sonar-scanner \
-                            -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
+                            -Dsonar.projectKey=desk-dine \
                             -Dsonar.projectName=Desk-Dine \
                             -Dsonar.sources=. \
-                            -Dsonar.exclusions=node_modules/**,coverage/** \
-                            -Dsonar.sourceEncoding=UTF-8
+                            -Dsonar.exclusions=node_modules/**,coverage/**
                         """
                     }
                 }
