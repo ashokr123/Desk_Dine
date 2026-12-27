@@ -40,6 +40,14 @@ Open http://localhost:3000 and register using **Create account**, or continue as
 
 The app uses the Compose service hostname `db` and port `3306` to connect to MySQL. The app itself is exposed on host port `3000`.
 
+## Jenkins Pipeline
+
+The root `Jenkinsfile` installs dependencies, runs SonarQube analysis, and builds the Docker image. Pushing to Docker Hub is optional and disabled by default.
+
+Configure a Linux Jenkins agent with Node.js 26 and Docker CLI access to a Docker daemon, and install the Git, SonarQube Scanner, and Credentials Binding plugins. In **Manage Jenkins → Tools**, configure a SonarScanner installation named `SonarScanner`. In **Manage Jenkins → System**, configure a SonarQube server named `SonarQube` and its authentication token.
+
+To push an image, add a Jenkins username/password credential with ID `dockerhub-credentials`, then run the pipeline with **PUSH_IMAGE** enabled and **IMAGE_NAME** set to your Docker Hub repository (for example, `myuser/desk-dine`). The pipeline pushes both the build-number tag and `latest`. The project currently has no test script, so no test stage is configured.
+
 ## Database Access
 
 The MySQL server is inside Docker. To connect with MySQL Workbench, create a **Standard TCP/IP** connection:
@@ -103,3 +111,4 @@ docker compose down
 - Order records persist in MySQL. The order history screen currently displays only the most recent order held in the browser session; it does not yet fetch the full order history from `user_orders`.
 - The demo does not implement authenticated sessions. The API checks that a submitted user ID matches the receipt email, but this is not production-grade authentication or authorization.
 - The demo OTP is returned to the browser and is not sent by SMS or email. Do not use this OTP flow in production.
+
