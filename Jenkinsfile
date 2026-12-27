@@ -1,33 +1,18 @@
 pipeline {
     agent any
 
-    tools {
-        nodejs 'NodeJS'
-    }
-
     stages {
         stage('Checkout') {
             steps {
-                url: 'https://github.com/ashokr123/Desk_Dine.git'
+                checkout scm
             }
         }
 
-        stage('Check Node Version') {
+        stage('Verify Git Connection') {
             steps {
-                sh 'node -v'
-                sh 'npm -v'
-            }
-        }
-
-        stage('Install dependencies') {
-            steps {
-                sh 'npm ci --no-audit --no-fund'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                sh 'npm run build'
+                sh 'git remote -v'
+                sh 'git branch --show-current'
+                sh 'ls -la'
             }
         }
     }
