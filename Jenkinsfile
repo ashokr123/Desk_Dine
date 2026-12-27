@@ -1,35 +1,61 @@
+
 pipeline {
     agent any
 
+    tools {
+        nodejs 'NodeJS'
+    }
+
+    environment {
+        SONAR_PROJECT_KEY = 'desk-dine'
+    }
+
     stages {
+
         stage('Checkout') {
             steps {
+                echo 'Checking out source code...'
                 checkout scm
             }
         }
 
-        stage('Verify Git Connection') {
+        stage('Install Dependencies') {
             steps {
-                sh 'git remote -v'
-                sh 'git branch --show-current'
-                sh 'ls -la'
+                sh 'npm install'
             }
         }
+
+        stage('Test Application') {
+            steps {
+                echo 'Running application tests...'
+                sh 'npm test'
+            }
+        }
+
         stage('SonarQube Analysis') {
             steps {
-                script {
-                    def scannerHome = tool 'SonarScanner'
+                withSonarQubeEnv('SonarQube') {
+                    script {
+                        def scannerHome = tool 'SonarScanner'
 
-                    withSonarQubeEnv('SonarQube') {
                         sh """
-                            "${scannerHome}/bin/sonar-scanner" \
-                            -Dsonar.projectKey=Desk_Dine \
-                            -Dsonar.projectName=Desk_Dine \
-                            -Dsonar.sources=.
+                            ${scannerHome}/bin/sonar-scanner \
+                            -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
+                            -Dsonar.projectName=Desk-Dine \
+                            -Dsonar.sources=. \
+                            -Dsonar.exclusions=node_modules/**,coverage/** \
+                            -Dsonar.sourceEncoding=UTF-8
                         """
                     }
                 }
             }
         }
+
+        stage('Complete') {
+            steps {
+                echo 'SonarQube analysis completed!'
+            }
+        }
     }
 }
+
