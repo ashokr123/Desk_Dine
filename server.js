@@ -1,10 +1,11 @@
 const crypto = require("node:crypto");
 const { promisify } = require("node:util");
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 const express = require("express");
 const mysql = require("mysql2/promise");
 const nodemailer = require("nodemailer");
 const path = require("node:path");
+const validateReceiptDetails = require("./receipt-validation");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -37,30 +38,6 @@ const mailTransport = process.env.SMTP_HOST && process.env.SMTP_USER && process.
     })
   : null;
 const receiptSendTimes = new Map();
-
-function validateReceiptDetails(receipt) {
-  if (
-    !receipt ||
-    typeof receipt.bill !== "string" || !/^DD\d{8}$/.test(receipt.bill) ||
-    !["UPI", "Card", "Cash"].includes(receipt.mode) ||
-    typeof receipt.date !== "string" || receipt.date.length > 100 ||
-    !Number.isFinite(receipt.total) || receipt.total < 0 ||
-    !Array.isArray(receipt.items) || receipt.items.length < 1 || receipt.items.length > 50
-  ) {
-    return "The receipt details are invalid.";
-  }
-
-  const validItems = receipt.items.every((item) =>
-    item && typeof item.name === "string" && item.name.length > 0 && item.name.length <= 160 &&
-    typeof item.counter === "string" && item.counter.length > 0 && item.counter.length <= 120 &&
-    Number.isInteger(item.qty) && item.qty > 0 && item.qty <= 99 &&
-    Number.isFinite(item.price) && item.price >= 0 && item.price <= 100_000,
-  );
-  const calculatedTotal = validItems ? receipt.items.reduce((sum, item) => sum + item.qty * item.price, 0) : NaN;
-  return validItems && Math.abs(calculatedTotal - receipt.total) <= 0.01
-    ? null
-    : "The receipt items or total are invalid.";
-}
 
 app.use(express.json({ limit: "10kb" }));
 app.use(express.static(path.join(__dirname, "public")));
@@ -292,13 +269,17 @@ async function start() {
   app.listen(PORT, () => console.log(`Desk Dine running at http://localhost:${PORT}`));
 }
 
-start().catch((error) => {
-  if (error.code === "ER_ACCESS_DENIED_ERROR") {
-    console.error(
-      `Unable to connect to MySQL: access denied for ${process.env.MYSQL_USER || "configured user"}@${process.env.MYSQL_HOST || "configured host"}. Verify MYSQL_USER, MYSQL_PASSWORD, MYSQL_HOST, and that this MySQL account is allowed to connect from that host.`,
-    );
-  } else {
-    console.error("Unable to start Desk Dine:", error);
-  }
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  start().catch((error) => {
+    if (error.code === "ER_ACCESS_DENIED_ERROR") {
+      console.error(
+        `Unable to connect to MySQL: access denied for ${process.env.MYSQL_USER || "configured user"}@${process.env.MYSQL_HOST || "configured host"}. Verify MYSQL_USER, MYSQL_PASSWORD, MYSQL_HOST, and that this MySQL account is allowed to connect from that host.`,
+      );
+    } else {
+      console.error("Unable to start Desk Dine:", error);
+    }
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { app };

@@ -69,6 +69,13 @@ The MySQL data directory is stored in the named Docker volume `mysql_data`.
 ## Common Commands
 
 ```sh
+# Run all tests
+npm test
+
+# Run only unit tests or HTTP integration tests
+npm run test:unit
+npm run test:integration
+
 # Show running services
 docker compose ps
 
@@ -86,6 +93,8 @@ docker compose down
 ```
 
 **Destructive:** `docker compose down -v` also deletes the `mysql_data` volume and all database data. Do not use it unless you intend to erase the database.
+
+The HTTP integration tests start the Express app on a temporary local port and do not require MySQL or SMTP. They verify behavior when those services are not configured.
 
 ## Troubleshooting
 

@@ -8,7 +8,7 @@ ENV PORT=8080
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund
 
-COPY --chown=node:node server.js ./
+COPY --chown=node:node server.js receipt-validation.js ./
 COPY --chown=node:node public ./public
 COPY --chown=node:node logos ./logos
 
